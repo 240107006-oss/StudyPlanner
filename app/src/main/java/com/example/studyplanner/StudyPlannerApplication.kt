@@ -11,6 +11,7 @@ import com.example.studyplanner.data.TasksRepository
 import com.example.studyplanner.data.UserPreferencesRepository
 
 
+
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
 class StudyPlannerApplication : Application() {
