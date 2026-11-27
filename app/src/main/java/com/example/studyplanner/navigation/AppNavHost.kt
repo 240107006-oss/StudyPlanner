@@ -1,27 +1,29 @@
 package com.example.studyplanner.navigation
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.studyplanner.ui.screens.TaskListScreen
-import com.example.studyplanner.viewmodel.TaskViewModel
-import androidx.compose.material3.Text
-import androidx.compose.ui.res.stringResource
-import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.example.studyplanner.R
-import com.example.studyplanner.ui.screens.TaskDetailScreen
 import com.example.studyplanner.ui.screens.AddTaskScreen
+import com.example.studyplanner.ui.screens.TaskDetailScreen
+import com.example.studyplanner.ui.screens.TaskListScreen
 import com.example.studyplanner.viewmodel.AppViewModelProvider
+import com.example.studyplanner.viewmodel.TaskViewModel
 
 @Composable
 fun AppNavHost(
+    isDarkTheme: Boolean,
+    onThemeToggle: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
     viewModel: TaskViewModel = viewModel(factory = AppViewModelProvider.Factory)
@@ -36,12 +38,15 @@ fun AppNavHost(
         composable(Routes.TASK_LIST) {
             TaskListScreen(
                 tasks = uiState.tasks,
+                isDarkTheme = isDarkTheme,
+                onThemeToggle = onThemeToggle,
                 onTaskClick = { taskId ->
                     navController.navigate(Routes.taskDetail(taskId))
                 },
                 onAddClick = { navController.navigate(Routes.ADD_TASK) }
             )
         }
+
         composable(
             route = Routes.TASK_DETAIL,
             arguments = listOf(navArgument(Routes.TASK_ID_ARG) { type = NavType.IntType })
@@ -63,6 +68,7 @@ fun AppNavHost(
                 Text(stringResource(R.string.task_not_found))
             }
         }
+
         composable(Routes.ADD_TASK) {
             AddTaskScreen(
                 onSaveClick = { title, subject, description, dueDate ->
