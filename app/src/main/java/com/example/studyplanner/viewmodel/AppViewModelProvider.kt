@@ -11,6 +11,9 @@ object AppViewModelProvider {
         initializer {
             TaskViewModel(studyPlannerApplication().repository)
         }
+        initializer {
+            SettingsViewModel(studyPlannerApplication().userPreferencesRepository)
+        }
     }
 }
 
