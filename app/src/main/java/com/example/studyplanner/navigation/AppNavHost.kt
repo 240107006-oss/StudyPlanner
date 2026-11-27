@@ -19,6 +19,8 @@ import com.example.studyplanner.ui.screens.TaskDetailScreen
 import com.example.studyplanner.ui.screens.TaskListScreen
 import com.example.studyplanner.viewmodel.AppViewModelProvider
 import com.example.studyplanner.viewmodel.TaskViewModel
+import com.example.studyplanner.ui.screens.QuotesScreen
+import com.example.studyplanner.viewmodel.QuotesViewModel
 
 @Composable
 fun AppNavHost(
@@ -40,6 +42,7 @@ fun AppNavHost(
                 tasks = uiState.tasks,
                 isDarkTheme = isDarkTheme,
                 onThemeToggle = onThemeToggle,
+                onQuotesClick = { navController.navigate(Routes.QUOTES) },
                 onTaskClick = { taskId ->
                     navController.navigate(Routes.taskDetail(taskId))
                 },
@@ -75,6 +78,16 @@ fun AppNavHost(
                     viewModel.addTask(title, subject, description, dueDate)
                     navController.navigateUp()
                 },
+                onBackClick = { navController.navigateUp() }
+            )
+        }
+        composable(Routes.QUOTES) {
+            val quotesViewModel: QuotesViewModel = viewModel(factory = AppViewModelProvider.Factory)
+            val quotesState by quotesViewModel.uiState.collectAsState()
+
+            QuotesScreen(
+                uiState = quotesState,
+                onRetry = { quotesViewModel.loadQuotes() },
                 onBackClick = { navController.navigateUp() }
             )
         }

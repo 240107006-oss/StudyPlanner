@@ -24,6 +24,7 @@ import com.example.studyplanner.data.Task
 import com.example.studyplanner.ui.components.TaskCard
 import androidx.compose.material3.Switch
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.TextButton
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -32,6 +33,7 @@ fun TaskListScreen(
     tasks: List<Task>,
     isDarkTheme: Boolean,
     onThemeToggle: (Boolean) -> Unit,
+    onQuotesClick: () -> Unit,
     onTaskClick: (Int) -> Unit,
     onAddClick: () -> Unit
 ) {
@@ -40,6 +42,9 @@ fun TaskListScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.tasks_title)) },
                 actions = {
+                    TextButton(onClick = onQuotesClick) {
+                        Text(stringResource(R.string.quotes_button))
+                    }
                     Text(stringResource(R.string.dark_theme))
                     Switch(
                         checked = isDarkTheme,
@@ -88,6 +93,7 @@ fun TaskListScreenPreview() {
             ),
             isDarkTheme = false,
             onThemeToggle = {},
+            onQuotesClick = {},
             onTaskClick = {},
             onAddClick = {}
         )
@@ -102,6 +108,7 @@ fun TaskListScreenEmptyPreview() {
             tasks = emptyList(),
             isDarkTheme = false,
             onThemeToggle = {},
+            onQuotesClick = {},
             onTaskClick = {},
             onAddClick = {}
         )
