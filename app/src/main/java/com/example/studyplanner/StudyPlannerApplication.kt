@@ -9,7 +9,9 @@ import com.example.studyplanner.data.OfflineTasksRepository
 import com.example.studyplanner.data.TaskDatabase
 import com.example.studyplanner.data.TasksRepository
 import com.example.studyplanner.data.UserPreferencesRepository
-
+import com.example.studyplanner.data.NetworkQuotesRepository
+import com.example.studyplanner.data.QuotesRepository
+import com.example.studyplanner.network.QuoteApi
 
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -21,5 +23,9 @@ class StudyPlannerApplication : Application() {
 
     val userPreferencesRepository: UserPreferencesRepository by lazy {
         UserPreferencesRepository(dataStore)
+    }
+
+    val quotesRepository: QuotesRepository by lazy {
+        NetworkQuotesRepository(QuoteApi.retrofitService)
     }
 }
