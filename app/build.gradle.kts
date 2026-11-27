@@ -66,5 +66,5 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.kotlinx.serialization.converter)
     implementation(libs.kotlinx.serialization.json)
-
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
 }
