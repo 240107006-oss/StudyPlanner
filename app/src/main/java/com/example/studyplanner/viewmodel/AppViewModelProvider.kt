@@ -14,6 +14,9 @@ object AppViewModelProvider {
         initializer {
             SettingsViewModel(studyPlannerApplication().userPreferencesRepository)
         }
+        initializer {
+            QuotesViewModel(studyPlannerApplication().quotesRepository)
+        }
     }
 }
 
