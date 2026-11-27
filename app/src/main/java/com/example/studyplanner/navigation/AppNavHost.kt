@@ -18,12 +18,13 @@ import androidx.navigation.navArgument
 import com.example.studyplanner.R
 import com.example.studyplanner.ui.screens.TaskDetailScreen
 import com.example.studyplanner.ui.screens.AddTaskScreen
+import com.example.studyplanner.viewmodel.AppViewModelProvider
 
 @Composable
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    viewModel: TaskViewModel = viewModel()
+    viewModel: TaskViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
