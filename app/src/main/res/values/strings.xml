@@ -19,4 +19,8 @@
     <string name="mark_in_progress">Mark as in progress</string>
     <string name="delete_task">Delete task</string>
     <string name="dark_theme">Dark</string>
+    <string name="quotes_title">Inspiration</string>
+    <string name="quotes_button">Quotes</string>
+    <string name="no_quotes">No quotes available</string>
+    <string name="retry">Retry</string>
 </resources>
