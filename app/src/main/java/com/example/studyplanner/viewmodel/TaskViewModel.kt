@@ -1,45 +1,50 @@
 package com.example.studyplanner.viewmodel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.studyplanner.data.Task
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.example.studyplanner.data.TasksRepository
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
-class TaskViewModel : ViewModel() {
+class TaskViewModel(private val repository: TasksRepository) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(
-        TaskUiState(
-            tasks = listOf(
-                Task(1, "Android group project", "Mobile Development", "Finish MVVM and navigation", "Sat"),
-                Task(2, "Lab report", "Networks", "Answer theory questions", "Mon"),
-                Task(3, "Prepare for quiz", "Databases", "Chapters 4-6", "Wed")
+    val uiState: StateFlow<TaskUiState> =
+        repository.getAllTasksStream()
+            .map { TaskUiState(tasks = it) }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000L),
+                initialValue = TaskUiState()
             )
-        )
-    )
-    val uiState: StateFlow<TaskUiState> = _uiState.asStateFlow()
-
-    private var nextId = 4
-
-    fun getTask(id: Int): Task? = _uiState.value.tasks.find { it.id == id }
 
     fun addTask(title: String, subject: String, description: String, dueDate: String) {
-        val task = Task(nextId++, title, subject, description, dueDate)
-        _uiState.update { it.copy(tasks = it.tasks + task) }
+        viewModelScope.launch {
+            repository.insertTask(
+                Task(
+                    title = title,
+                    subject = subject,
+                    description = description,
+                    dueDate = dueDate
+                )
+            )
+        }
     }
 
     fun toggleDone(id: Int) {
-        _uiState.update { state ->
-            state.copy(tasks = state.tasks.map {
-                if (it.id == id) it.copy(isDone = !it.isDone) else it
-            })
+        val task = uiState.value.tasks.find { it.id == id } ?: return
+        viewModelScope.launch {
+            repository.updateTask(task.copy(isDone = !task.isDone))
         }
     }
 
     fun deleteTask(id: Int) {
-        _uiState.update { state ->
-            state.copy(tasks = state.tasks.filter { it.id != id })
+        val task = uiState.value.tasks.find { it.id == id } ?: return
+        viewModelScope.launch {
+            repository.deleteTask(task)
         }
     }
 }
