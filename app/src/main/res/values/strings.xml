@@ -18,4 +18,5 @@
     <string name="mark_done">Mark as done</string>
     <string name="mark_in_progress">Mark as in progress</string>
     <string name="delete_task">Delete task</string>
+    <string name="dark_theme">Dark</string>
 </resources>

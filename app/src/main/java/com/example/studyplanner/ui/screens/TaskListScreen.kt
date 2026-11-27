@@ -22,18 +22,32 @@ import androidx.compose.ui.res.stringResource
 import com.example.studyplanner.R
 import com.example.studyplanner.data.Task
 import com.example.studyplanner.ui.components.TaskCard
+import androidx.compose.material3.Switch
+import androidx.compose.ui.unit.dp
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TaskListScreen(
     tasks: List<Task>,
+    isDarkTheme: Boolean,
+    onThemeToggle: (Boolean) -> Unit,
     onTaskClick: (Int) -> Unit,
     onAddClick: () -> Unit
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text(stringResource(R.string.tasks_title)) })
+            TopAppBar(
+                title = { Text(stringResource(R.string.tasks_title)) },
+                actions = {
+                    Text(stringResource(R.string.dark_theme))
+                    Switch(
+                        checked = isDarkTheme,
+                        onCheckedChange = onThemeToggle,
+                        modifier = Modifier.padding(horizontal = 8.dp)
+                    )
+                }
+            )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = onAddClick) {
@@ -72,6 +86,8 @@ fun TaskListScreenPreview() {
                 Task(2, "Lab report", "Networks", "Answer questions", "Mon", isDone = true),
                 Task(3, "Prepare for quiz", "Databases", "Chapters 4-6", "Wed")
             ),
+            isDarkTheme = false,
+            onThemeToggle = {},
             onTaskClick = {},
             onAddClick = {}
         )
@@ -84,6 +100,8 @@ fun TaskListScreenEmptyPreview() {
     StudyPlannerTheme {
         TaskListScreen(
             tasks = emptyList(),
+            isDarkTheme = false,
+            onThemeToggle = {},
             onTaskClick = {},
             onAddClick = {}
         )
