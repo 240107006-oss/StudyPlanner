@@ -9,6 +9,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.io.InputStream
+import java.io.OutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+
+private val json = Json {
+    prettyPrint = true
+    encodeDefaults = true
+    ignoreUnknownKeys = true
+}
 
 class TaskViewModel(private val repository: TasksRepository) : ViewModel() {
 
@@ -45,6 +58,28 @@ class TaskViewModel(private val repository: TasksRepository) : ViewModel() {
         val task = uiState.value.tasks.find { it.id == id } ?: return
         viewModelScope.launch {
             repository.deleteTask(task)
+        }
+    }
+
+    fun exportTasks(output: OutputStream, onDone: () -> Unit) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val text = json.encodeToString(uiState.value.tasks)
+            output.use { it.write(text.toByteArray()) }
+            withContext(Dispatchers.Main) { onDone() }
+        }
+    }
+
+    fun importTasks(input: InputStream, onResult: (Boolean) -> Unit) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val success = try {
+                val text = input.use { it.readBytes().decodeToString() }
+                val tasks = json.decodeFromString<List<Task>>(text)
+                tasks.forEach { repository.insertTask(it.copy(id = 0)) }
+                true
+            } catch (e: Exception) {
+                false
+            }
+            withContext(Dispatchers.Main) { onResult(success) }
         }
     }
 }
