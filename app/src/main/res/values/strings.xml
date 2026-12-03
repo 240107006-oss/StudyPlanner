@@ -23,4 +23,10 @@
     <string name="quotes_button">Quotes</string>
     <string name="no_quotes">No quotes available</string>
     <string name="retry">Retry</string>
+    <string name="export_tasks">Export tasks</string>
+    <string name="import_tasks">Import tasks</string>
+    <string name="more_options">More options</string>
+    <string name="export_done">Tasks exported</string>
+    <string name="import_done">Tasks imported</string>
+    <string name="import_failed">Could not import this file</string>
 </resources>
