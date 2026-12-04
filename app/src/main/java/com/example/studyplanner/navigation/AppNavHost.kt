@@ -21,6 +21,10 @@ import com.example.studyplanner.viewmodel.AppViewModelProvider
 import com.example.studyplanner.viewmodel.TaskViewModel
 import com.example.studyplanner.ui.screens.QuotesScreen
 import com.example.studyplanner.viewmodel.QuotesViewModel
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun AppNavHost(
@@ -38,12 +42,27 @@ fun AppNavHost(
         modifier = modifier
     ) {
         composable(Routes.TASK_LIST) {
+
+            val context = LocalContext.current
+
+            val exportLauncher = rememberLauncherForActivityResult(
+                ActivityResultContracts.CreateDocument("application/json")
+            ) { uri ->
+                if (uri != null) {
+                    val output = context.contentResolver.openOutputStream(uri)
+                    if (output != null) {
+                        viewModel.exportTasks(output) {
+                            Toast.makeText(context, R.string.export_done, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+            }
             TaskListScreen(
                 tasks = uiState.tasks,
                 isDarkTheme = isDarkTheme,
                 onThemeToggle = onThemeToggle,
                 onQuotesClick = { navController.navigate(Routes.QUOTES) },
-                onExportClick = {},
+                onExportClick = { exportLauncher.launch("tasks.json") },
                 onImportClick = {},
                 onTaskClick = { taskId ->
                     navController.navigate(Routes.taskDetail(taskId))
