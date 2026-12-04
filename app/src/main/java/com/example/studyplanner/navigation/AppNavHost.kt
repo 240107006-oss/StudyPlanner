@@ -43,6 +43,8 @@ fun AppNavHost(
                 isDarkTheme = isDarkTheme,
                 onThemeToggle = onThemeToggle,
                 onQuotesClick = { navController.navigate(Routes.QUOTES) },
+                onExportClick = {},
+                onImportClick = {},
                 onTaskClick = { taskId ->
                     navController.navigate(Routes.taskDetail(taskId))
                 },
