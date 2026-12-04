@@ -57,13 +57,32 @@ fun AppNavHost(
                     }
                 }
             }
+
+
+            val importLauncher = rememberLauncherForActivityResult(
+                ActivityResultContracts.OpenDocument()
+            ) { uri ->
+                if (uri != null) {
+                    val input = context.contentResolver.openInputStream(uri)
+                    if (input != null) {
+                        viewModel.importTasks(input) { success ->
+                            Toast.makeText(
+                                context,
+                                if (success) R.string.import_done else R.string.import_failed,
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                }
+            }
+
             TaskListScreen(
                 tasks = uiState.tasks,
                 isDarkTheme = isDarkTheme,
                 onThemeToggle = onThemeToggle,
                 onQuotesClick = { navController.navigate(Routes.QUOTES) },
                 onExportClick = { exportLauncher.launch("tasks.json") },
-                onImportClick = {},
+                onImportClick = { importLauncher.launch(arrayOf("*/*")) },
                 onTaskClick = { taskId ->
                     navController.navigate(Routes.taskDetail(taskId))
                 },
