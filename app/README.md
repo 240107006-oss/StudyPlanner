@@ -1,26 +1,26 @@
 # StudyPlanner
 
-Android app for managing study tasks and deadlines. Built with Kotlin, Jetpack Compose, MVVM, Navigation Compose, Room, DataStore and Retrofit.
+Android app for managing study tasks and deadlines. Built with Kotlin, Jetpack Compose, MVVM, Navigation Compose, Room, DataStore, Retrofit and file import/export.
 
 ## Author
 - Danil Yevtushenko 240107006
 
 ## Main features
-- View a scrollable list of study tasks stored locally in a Room database
-- Open task details (the task ID is passed as a navigation argument)
+- Scrollable list of study tasks stored locally in a Room database (create, read, update, delete)
+- Task details screen (the task ID is passed as a navigation argument)
 - Add a new task using a form
-- Mark a task as done or in progress
-- Delete a task
+- Mark a task as done or in progress, delete a task
 - Tasks persist after the app is closed and reopened
-- Dark theme switch saved with DataStore, it also persists after restarting the app
-- "Quotes" screen that loads motivational quotes from a public REST API using Retrofit
+- Dark theme switch saved with DataStore, it also persists after restart
+- "Quotes" screen that loads motivational quotes from a public REST API with Retrofit
 - Loading, success, empty and error states for the API request, with a Retry button
+- Export tasks to a JSON file and import them back (advanced feature: file storage)
 - Back navigation with a top bar arrow and the system back gesture
 
 ## Architecture (MVVM)
-- **Model / data layer** (`data`): `Task` entity, `TaskDao`, `TaskDatabase`, `Quote` data classes, and repositories (`TasksRepository`, `QuotesRepository`, `UserPreferencesRepository`)
+- **Model / data layer** (`data`): `Task` entity, `TaskDao`, `TaskDatabase`, `Quote` data classes, repositories (`TasksRepository`, `QuotesRepository`, `UserPreferencesRepository`)
 - **Network** (`network`): Retrofit service `QuoteApiService`
-- **ViewModel** (`viewmodel`): `TaskViewModel`, `QuotesViewModel` and `SettingsViewModel` expose UI state as `StateFlow`
+- **ViewModel** (`viewmodel`): `TaskViewModel`, `QuotesViewModel`, `SettingsViewModel` expose UI state as `StateFlow`
 - **View** (`ui`): Composable screens and reusable components, Material 3 theme
 - **Navigation** (`navigation`): `AppNavHost` with routes `task_list`, `detail/{taskId}`, `add_task`, `quotes`
 
@@ -52,11 +52,15 @@ com.example.studyplanner
 
 ## Data flow
 - **Tasks:** UI -> `TaskViewModel` -> `TasksRepository` -> Room (`TaskDao`). Room returns a `Flow`, which the ViewModel turns into a `StateFlow` observed in Compose with `collectAsState()`.
-- **Quotes:** UI -> `QuotesViewModel` -> `QuotesRepository` -> Retrofit. The ViewModel runs the request in a coroutine and updates a `StateFlow` of `QuotesUiState` (Loading, Success, Empty, Error).
+- **Quotes:** UI -> `QuotesViewModel` -> `QuotesRepository` -> Retrofit. The request runs in a coroutine and updates a `StateFlow` of `QuotesUiState` (Loading, Success, Empty, Error).
 - **Theme:** UI -> `SettingsViewModel` -> `UserPreferencesRepository` -> DataStore.
+- **Export / import:** system file picker -> `TaskViewModel` -> JSON (`kotlinx.serialization`) -> file, and back into Room.
 
-## Tech stack
-Kotlin, Jetpack Compose, Material 3, ViewModel, StateFlow, Coroutines, Navigation Compose, Room, DataStore, Retrofit, kotlinx.serialization
+## Technologies used
+Kotlin, Jetpack Compose, Material 3, ViewModel, StateFlow, Coroutines, Navigation Compose, Room, DataStore, Retrofit, kotlinx.serialization, Android file pickers (Storage Access Framework)
 
 ## API
 [DummyJSON Quotes](https://dummyjson.com/quotes)
+
+## Team and contributions
+Solo project. Danil Yevtushenko implemented the whole application: architecture, UI, navigation, Room, DataStore, Retrofit integration, file import/export, and documentation. All commits in the repository are mine.
