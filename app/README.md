@@ -17,6 +17,25 @@ Android app for managing study tasks and deadlines. Built with Kotlin, Jetpack C
 - Export tasks to a JSON file and import them back (advanced feature: file storage)
 - Back navigation with a top bar arrow and the system back gesture
 
+
+## Screenshots
+
+### Task list
+![Task list](list.jpg)
+
+### Creating a task
+![Creating a task](creating%20a%20task.jpg)
+
+### Dark theme
+![Dark theme](dark%20theme.jpg)
+
+### Quotes from the API
+![Quotes](quotes.jpg)
+
+### Export and import
+![Export and import](export%20and%20import.jpg)
+
+
 ## Architecture (MVVM)
 - **Model / data layer** (`data`): `Task` entity, `TaskDao`, `TaskDatabase`, `Quote` data classes, repositories (`TasksRepository`, `QuotesRepository`, `UserPreferencesRepository`)
 - **Network** (`network`): Retrofit service `QuoteApiService`
